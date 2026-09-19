@@ -4,10 +4,10 @@
   "private": true,
   "description": "The Small Web and The Browser You Read It In - Full Stack Technical Project",
   "scripts": {
-    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "dev:server": "npm --prefix server run start:dev",
-    "dev:client": "npm --prefix client run dev",
-    "build": "npm --prefix server run build && npm --prefix client run build",
+    "dev": "node init && concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "node init && npm --prefix server run start:dev",
+    "dev:client": "node init && npm --prefix client run dev",
+    "build": "node init && npm --prefix server run build && npm --prefix client run build",
     "seed": "npm --prefix server run seed",
     "install:all": "npm install && npm --prefix server install && npm --prefix client install"
   },
@@ -15,4 +15,3 @@
     "concurrently": "^8.2.2"
   }
 }
-
